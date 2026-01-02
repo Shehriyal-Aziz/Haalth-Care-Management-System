@@ -19,7 +19,10 @@ use App\Models\Branch;
 Route::post('/get-branches-by-city', [BranchController::class, 'getByCity']);
 
 // user controller
+// Add this near the top with other public routes
+Route::get('/get-all-doctors', [UserController::class, 'getAllDoctors'])->name('get.all.doctors');
 Route::get('/', [UserController::class, 'home'])->name('home'); //will take to home page
+Route::post('/contact/submit', [UserController::class, 'storeContact'])->name('contact.submit');
 
 Route::post('/get-doctors-by-city', [UserController::class, ('getDoctorByCity')]); //When a city is selected, send me all doctors from that city so I can show them in a dropdown.
 
@@ -73,6 +76,17 @@ Route::middleware([AdminMiddleware::class])->group(function () {
         $doctors = \App\Models\User::where('role', 'doctor')->get();
         return view('Admin.alldoc', compact('doctors'));
     });
+
+
+
+
+    
+     Route::get('/admin/contacts', [UserController::class, 'showContacts'])->name('admin.contacts');
+    Route::post('/admin/contacts/{id}/read', [UserController::class, 'markAsRead'])->name('contact.read');
+    Route::delete('/admin/contacts/{id}', [UserController::class, 'deleteContact'])->name('contact.delete');
+
+
+
 
     
    
