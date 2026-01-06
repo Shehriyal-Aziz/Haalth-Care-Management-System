@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                         <div class="col-md-6 col-sm-6">
                             <label>Select City</label>
-                            <select class="form-control" id="city" required>
+                           <select class="form-control" id="city" name="city" required>
                                 <option disabled selected>Select City</option>
                                 @foreach($cities as $city)
                                     <option value="{{ $city->cityname }}">{{ $city->cityname }}</option>
@@ -610,7 +610,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                         <div class="col-md-12">
                             <label>Select Branch</label>
-                            <select class="form-control" id="branch_id" required>
+                           <select class="form-control" id="branch_id" name="branch_id" required>
                                 <option disabled selected>Select Branch</option>
                             </select>
                         </div>

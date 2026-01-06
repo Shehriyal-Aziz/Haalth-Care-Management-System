@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\cities;
 use App\Models\Branch;
+use App\Models\Department;
 
 class AdminController extends Controller
 {
@@ -16,9 +17,7 @@ class AdminController extends Controller
     return view('Admin.cities', compact('cities'));
 }
 
-/**
- * Add a new city
- */
+
 public function addcity(Request $request)
 {
     // Validate the input
@@ -38,7 +37,7 @@ public function addcity(Request $request)
 }
 
 
- // Delete a city
+
  
 public function deleteCity($id)
 {
@@ -87,5 +86,42 @@ public function getBranches()
     $branches = Branch::latest()->get();
      $cities = cities::get();
     return view('Admin.branches', compact('branches','cities'));
+}
+
+public function getDepartments()
+{
+    $departments = Department::orderBy('created_at', 'desc')->get();
+    return view('Admin.department', compact('departments'));
+}
+
+
+public function addDepartment(Request $request)
+{
+    // Validate the input
+    $request->validate([
+        'name' => 'required|string|max:255'
+    ], [
+        'name.required' => 'Department name is required',
+        
+    ]);
+
+    // Create new Department
+    $departments = new Department();
+    $departments->name = $request->name;
+    $departments->save();
+
+    return redirect()->route('admin.department')->with('success', 'Department "' . $request->name . '" has been added successfully!');
+}
+
+
+
+ 
+public function deleteDepartment($id)
+{
+    $departments = Department::findOrFail($id);
+    $DepartmentName = $departments->name;
+    $departments->delete();
+    
+    return redirect()->back()->with('success', 'Departments "' . $DepartmentName . '" has been deleted successfully!');
 }
 }

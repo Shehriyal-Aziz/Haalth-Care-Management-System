@@ -221,7 +221,7 @@
                     <th>Patient Name</th>
                     <th>Email</th>
                     <th>Date</th>
-                    <th>Status</th>
+                    
                 </tr>
             </thead>
             <tbody>
@@ -230,9 +230,7 @@
                         <td>{{ $appointment->patient_name }}</td>
                         <td>{{ $appointment->patient_email }}</td>
                         <td>{{ \Carbon\Carbon::parse($appointment->appointment_date)->format('d M Y') }}</td>
-                        <td>
-                            <span class="badge bg-success text-white">{{ $appointment->status }}</span>
-                        </td>
+                       
                     </tr>
                 @empty
                     <tr>

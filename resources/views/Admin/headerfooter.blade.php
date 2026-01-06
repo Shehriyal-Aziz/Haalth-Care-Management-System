@@ -239,6 +239,10 @@
                         <i class="fas fa-city"></i>
                         <span>City Management</span>
                     </a>
+                    <a class="nav-link" href="{{ route('admin.department') }}">
+                        <i class="fas fa-city"></i>
+                        <span>Department Management</span>
+                    </a>
                     <a class="nav-link" href="/admin/contacts">
                         <i class="fas fa-city"></i>
                         <span>Contact Record</span>

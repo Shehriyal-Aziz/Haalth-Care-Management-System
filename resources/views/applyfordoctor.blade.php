@@ -43,22 +43,17 @@
                     <label for="phone">Phone Number</label>
                     <input type="text" class="form-control" id="phone" name="phone" required>
                 </div>
-
+<!-- here -->
                 <div class="form-group">
                     <label for="specialization">Department</label>
                     <select class="form-control" id="specialization" name="specialization" required>
-                        <option value="" disabled selected>Select Department</option>
-                        <option value="Cardiology">Cardiology</option>
-                        <option value="Neurology">Neurology</option>
-                        <option value="Orthopedics">Orthopedics</option>
-                        <option value="Pediatrics">Pediatrics</option>
-                        <option value="Dermatology">Dermatology</option>
-                        <option value="Gynecology">Gynecology</option>
-                        <option value="Oncology">Oncology</option>
-                        <option value="Psychiatry">Psychiatry</option>
-                        <option value="Radiology">Radiology</option>
-                        <option value="General Medicine">General Medicine</option>
+                       
+                        <option disabled selected>Select Department</option>
+                        @foreach($departments as $department)
+                        <option value="{{ $department->id }}">{{ $department->name }} </option>
+                        @endforeach
                     </select>
+                     
                 </div>
 
                 <div class="form-group">

@@ -10,9 +10,17 @@ use App\Models\Appointment;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BranchController;
+use App\Http\Controllers\GoogleController;
 use Illuminate\Support\Facades\Auth;
 use App\Models\cities;
+use App\Models\Department;
 use App\Models\Branch;
+
+
+// login with google
+Route::get('auth/google', [GoogleController::class, 'googlepage'])->name('google.login');
+Route::get('auth/google/callback', [GoogleController::class, 'googlecallback']);
+
 
 
 // branch controller
@@ -61,11 +69,11 @@ Route::middleware([
 
     Route::get('/applyfordoctor', function () {
         $cities = cities::all();
-    $branches = Branch::all(); 
-    return view('applyfordoctor', compact('cities','branches'));
+    $branches = Branch::all();
+     $departments = Department::all(); 
+    return view('applyfordoctor', compact('cities','branches','departments'));
     });
     Route::post('requestfordoctor', [UserController::class, 'requestForDoctor'])->name('requestfordoctor');
-    Route::get('/myappointments', [AppointmentController::class, ('myappointments')])->name('myappointments');
 });
 
 
@@ -108,6 +116,10 @@ Route::post('/admin/branches', [BranchController::class, 'store'])->name('admin.
     Route::get('/cities', [AdminController::class, 'getCities'])->name('admin.cities');
     Route::post('/addcity', [AdminController::class, 'addcity'])->name('admin.addCity');
     Route::delete('/deleteCity/{city}', [AdminController::class, 'deleteCity'])->name('admin.deleteCity');
+    
+    Route::get('/Departments', [AdminController::class, 'getDepartments'])->name('admin.department');
+    Route::post('/addDepartment', [AdminController::class, 'addDepartment'])->name('admin.addDepartment');
+    Route::delete('/deleteDepartment/{department}', [AdminController::class, 'deleteDepartment'])->name('admin.deleteDepartment');
 });
 
 // doc avial route by auth middleware

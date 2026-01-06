@@ -1,12 +1,15 @@
+
+
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3306
--- Generation Time: Dec 27, 2025 at 05:48 AM
+-- Generation Time: Jan 02, 2026 at 02:28 PM
 -- Server version: 8.0.43
 -- PHP Version: 8.3.14
 
+SET FOREIGN_KEY_CHECKS=0;
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -117,6 +120,14 @@ CREATE TABLE IF NOT EXISTS `cache` (
   PRIMARY KEY (`key`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Dumping data for table `cache`
+--
+
+INSERT INTO `cache` (`key`, `value`, `expiration`) VALUES
+('care-cache-d39edb491d85084ce42c6a72209e984f', 'i:1;', 1767363402),
+('care-cache-d39edb491d85084ce42c6a72209e984f:timer', 'i:1767363402;', 1767363402);
+
 -- --------------------------------------------------------
 
 --
@@ -145,7 +156,7 @@ CREATE TABLE IF NOT EXISTS `cities` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `cities`
@@ -154,8 +165,59 @@ CREATE TABLE IF NOT EXISTS `cities` (
 INSERT INTO `cities` (`id`, `cityname`, `countryname`, `created_at`, `updated_at`) VALUES
 (1, 'karachi\r\n', 'Pakistan', NULL, NULL),
 (2, 'Islamabad', 'Pakistan', NULL, NULL),
-(3, 'lahore', 'Pakistan', '2025-12-25 13:21:17', '2025-12-25 13:21:17'),
-(4, 'Ralwalpindi', 'Pakistan', '2025-12-25 13:24:55', '2025-12-25 13:24:55');
+(3, 'lahore', 'Pakistan', '2025-12-25 13:21:17', '2025-12-25 13:21:17');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `contacts`
+--
+
+DROP TABLE IF EXISTS `contacts`;
+CREATE TABLE IF NOT EXISTS `contacts` (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `phone` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `subject` varchar(191) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT '0',
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `departments`
+--
+
+DROP TABLE IF EXISTS `departments`;
+CREATE TABLE IF NOT EXISTS `departments` (
+  `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `departments`
+--
+
+INSERT INTO `departments` (`id`, `name`, `created_at`, `updated_at`) VALUES
+(2, 'mbbs', '2026-01-02 09:11:48', '2026-01-02 09:11:48'),
+(3, 'Cardiology', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(4, 'Neurology', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(5, 'Orthopedics', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(6, 'Pediatrics', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(7, 'Dermatology', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(8, 'Gynecology', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(9, 'Oncology', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(10, 'Psychiatry', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(11, 'Radiology', '2026-01-02 14:20:59', '2026-01-02 14:20:59'),
+(12, 'General Medicine', '2026-01-02 14:20:59', '2026-01-02 14:20:59');
 
 -- --------------------------------------------------------
 
@@ -189,7 +251,7 @@ CREATE TABLE IF NOT EXISTS `doctor_availabilities` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `doctor_availabilities_doctor_id_day_of_week_unique` (`doctor_id`,`day_of_week`)
-) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `doctor_availabilities`
@@ -202,7 +264,14 @@ INSERT INTO `doctor_availabilities` (`id`, `doctor_id`, `day_of_week`, `start_ti
 (4, 5, 'Thursday', '09:00:00', '17:00:00', 1, '2025-12-26 14:21:33', '2025-12-26 14:21:33'),
 (5, 5, 'Friday', '09:00:00', '13:00:00', 1, '2025-12-26 14:21:47', '2025-12-26 14:21:47'),
 (6, 5, 'Saturday', '09:00:00', '17:00:00', 0, '2025-12-26 14:21:57', '2025-12-26 14:21:57'),
-(7, 5, 'Sunday', '09:00:00', '17:00:00', 0, '2025-12-26 14:21:57', '2025-12-26 14:21:57');
+(7, 5, 'Sunday', '09:00:00', '17:00:00', 0, '2025-12-26 14:21:57', '2025-12-26 14:21:57'),
+(8, 6, 'Monday', '09:00:00', '17:00:00', 1, '2026-01-02 02:51:02', '2026-01-02 02:51:02'),
+(9, 6, 'Tuesday', '09:00:00', '17:00:00', 1, '2026-01-02 02:51:02', '2026-01-02 02:51:02'),
+(10, 6, 'Wednesday', '09:00:00', '17:00:00', 1, '2026-01-02 02:51:02', '2026-01-02 02:51:02'),
+(11, 6, 'Thursday', '09:00:00', '17:00:00', 1, '2026-01-02 02:51:02', '2026-01-02 02:51:02'),
+(12, 6, 'Friday', '09:00:00', '17:00:00', 1, '2026-01-02 02:51:02', '2026-01-02 02:51:02'),
+(13, 6, 'Saturday', '09:00:00', '17:00:00', 0, '2026-01-02 02:51:13', '2026-01-02 02:51:13'),
+(14, 6, 'Sunday', '09:00:00', '17:00:00', 0, '2026-01-02 02:51:13', '2026-01-02 02:51:13');
 
 -- --------------------------------------------------------
 
@@ -275,7 +344,7 @@ CREATE TABLE IF NOT EXISTS `migrations` (
   `migration` varchar(191) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=20 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `migrations`
@@ -297,7 +366,9 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (13, '2025_12_26_101149_add_branch_id_to_users_table', 3),
 (14, '2025_12_26_112656_add_branch_id_to_users_table', 4),
 (15, '2025_12_26_190526_create_doctor_availabilities_table', 5),
-(16, '2025_12_27_051646_create_monthly_appointment_reports_table', 6);
+(16, '2025_12_27_051646_create_monthly_appointment_reports_table', 6),
+(18, '2026_01_02_062056_create_contacts_table', 7),
+(19, '2026_01_02_133451_create_departments_table', 7);
 
 -- --------------------------------------------------------
 
@@ -375,8 +446,8 @@ CREATE TABLE IF NOT EXISTS `sessions` (
 --
 
 INSERT INTO `sessions` (`id`, `user_id`, `ip_address`, `user_agent`, `payload`, `last_activity`) VALUES
-('ca1k7x4dBrWGvK29UlfXLVwwpw3c4MuQTXUWY7BF', 5, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo2OntzOjY6Il90b2tlbiI7czo0MDoiTjFoUm5NR1h6Vkc3OWpvSm43cGUxQWNJZWgwdTdMN2hKQXFtNklHQiI7czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9Eb2N0b3JEYXNoYm9hcmQiO3M6NToicm91dGUiO047fXM6NjoiX2ZsYXNoIjthOjI6e3M6Mzoib2xkIjthOjA6e31zOjM6Im5ldyI7YTowOnt9fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjU7czoyMToicGFzc3dvcmRfaGFzaF9zYW5jdHVtIjtzOjYwOiIkMnkkMTIkMm1pQ2JRZFdBZG1LaWNUNVFUcTdpT1Y0RXJ0RzNENE9nVFREVE11dTdyVFlGZjJMLnJya2kiO3M6MjI6ImRpc21pc3NlZF9hcHBvaW50bWVudHMiO2E6MTp7aTowO2k6Mjt9fQ==', 1766813601),
-('D126cXt9dyMbeyB55yoChbNcc7JDjAyhRFqBjbS8', 5, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoidWRDNmpFOE1zYVBtZFRyWTc3VnY2SHlNOUNZRGtRRWJIc0VJeXowaiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9Eb2N0b3JEYXNoYm9hcmQiO3M6NToicm91dGUiO047fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjU7czoyMToicGFzc3dvcmRfaGFzaF9zYW5jdHVtIjtzOjYwOiIkMnkkMTIkMm1pQ2JRZFdBZG1LaWNUNVFUcTdpT1Y0RXJ0RzNENE9nVFREVE11dTdyVFlGZjJMLnJya2kiO30=', 1766779084);
+('8uLz8LV3mQVFPNWpbhtlWeuPLReuP65s9OPQ6WHt', 6, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTo1OntzOjY6Il90b2tlbiI7czo0MDoiVU5nSXNTc2Z6SXpQQThMU3RsajdhRTl1enFTdmV3V1o3ZGNBWlc2MiI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9nZXQtYWxsLWRvY3RvcnMiO3M6NToicm91dGUiO3M6MTU6ImdldC5hbGwuZG9jdG9ycyI7fXM6NTA6ImxvZ2luX3dlYl81OWJhMzZhZGRjMmIyZjk0MDE1ODBmMDE0YzdmNThlYTRlMzA5ODlkIjtpOjY7czoyMToicGFzc3dvcmRfaGFzaF9zYW5jdHVtIjtzOjYwOiIkMnkkMTIkVEVlOG9KaGJJY2l3TjNXbkR6N0hRdTJ0N0tJR2UySXk3NjQwS1h3RTNZcnVJYXF3UElkaVMiO30=', 1767340306),
+('zwvtdj1NfX8R2zBrddn9YXZWUz7xiIiWpphqCYWw', NULL, '127.0.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36', 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiaXNXdzAwRmkwVUFkYmw0dG5IcEdHTFA5Y2tIUlBvSkRabmdhMmVlaCI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6Mjp7czozOiJ1cmwiO3M6Mzc6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMC9nZXQtYWxsLWRvY3RvcnMiO3M6NToicm91dGUiO3M6MTU6ImdldC5hbGwuZG9jdG9ycyI7fX0=', 1767363812);
 
 -- --------------------------------------------------------
 
@@ -412,7 +483,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`),
   KEY `users_branch_id_foreign` (`branch_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=22 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Dumping data for table `users`
@@ -420,8 +491,22 @@ CREATE TABLE IF NOT EXISTS `users` (
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `two_factor_secret`, `two_factor_recovery_codes`, `two_factor_confirmed_at`, `role`, `doctorstatus`, `phone`, `specialization`, `cv`, `city`, `branch_id`, `starttime`, `stoptime`, `experience`, `remember_token`, `current_team_id`, `profile_photo_path`, `created_at`, `updated_at`) VALUES
 (1, 'admin', 'shehryal123@gmail.com', '2025-12-24 06:50:13', '$2y$12$Yxa15nkh/4O8YxXk9RBPReHMtdayW3exnLRytVLKJoT2zX325deiu', NULL, NULL, NULL, 'admin', 'null', 'not provided', 'not provided', 'not provided', 'not provided', NULL, NULL, NULL, 'not provided', NULL, NULL, NULL, '2025-12-24 06:49:42', '2025-12-24 06:50:13'),
-(5, 'lala', 'liangsiperfecter@gmail.com', '2025-12-24 07:04:39', '$2y$12$2miCbQdWAdmKicT5QTq7iOV4ErtG3D4OgTTDTMuu7rTYFf2L.rrki', NULL, NULL, NULL, 'doctor', 'accepted', '03278420130', 'mbbs', '1766577922_203007144.png', 'karachi', 1, '17:05:00', '22:10:00', '3', 'F2lrm4uYZUC4pxDrJlDIf7OhRfBXDOfBXJWVe4NzNYcH0HOhwC0ZgaErqHR2', NULL, NULL, '2025-12-24 07:03:55', '2025-12-26 06:36:52'),
-(6, 'user', 'shehriyalaziz38@gmail.com', '2025-12-24 07:08:05', '$2y$12$TEe8oJhbIciwN3WnDz7HQu2t7KIGe2Iy7640KXwE3YruIaqwPIdiS', NULL, NULL, NULL, 'user', 'accepted', '03162850005', 'Psychiatry', '1766751187_Luxury Satin Sheet.jpg', 'Islamabad', 4, NULL, NULL, '4', NULL, NULL, NULL, '2025-12-24 07:07:39', '2025-12-26 07:14:04');
+(5, 'lala', 'liangsiperfecter@gmail.com', '2025-12-24 07:04:39', '$2y$12$2miCbQdWAdmKicT5QTq7iOV4ErtG3D4OgTTDTMuu7rTYFf2L.rrki', NULL, NULL, NULL, 'doctor', 'accepted', '03278420130', 'mbbs', '1766577922_203007144.png', 'karachi', 1, '17:05:00', '22:10:00', '3', 'l8kiWgNH5vIh79mM5XTKNEpjYYnrgM8lygO14lz4oUBePjo5lnmINk8at7CD', NULL, NULL, '2025-12-24 07:03:55', '2025-12-26 06:36:52'),
+(6, 'user', 'shehriyalaziz38@gmail.com', '2025-12-24 07:08:05', '$2y$12$TEe8oJhbIciwN3WnDz7HQu2t7KIGe2Iy7640KXwE3YruIaqwPIdiS', NULL, NULL, NULL, 'user', 'null', '03278420130', 'Psychiatry', '1767339937_screencapture-127-0-0-1-8000-admin-contacts-2026-01-02-11_54_48.png', 'lahore', 6, NULL, NULL, '5', NULL, NULL, NULL, '2025-12-24 07:07:39', '2026-01-02 02:46:14'),
+(8, 'female', 'naginaaziz653@gmail.com', '2026-01-01 05:31:13', '$2y$12$dxw45f3Wn.8iW527zOAs4u7EnIZU132Fjo0z79aHpxYKURZlYtHa6', NULL, NULL, NULL, 'user', 'null', 'not provided', 'not provided', 'not provided', 'not provided', NULL, NULL, NULL, 'not provided', NULL, NULL, NULL, '2026-01-01 05:30:55', '2026-01-01 05:31:13'),
+(9, 'kuta', 'kuta123@gmail.com', NULL, '$2y$12$Aedp9FYgHXVGe0E4ujVQPuOt7gnK.h4lcS5WjQDdqqyWSY5mhSPZe', NULL, NULL, NULL, 'user', 'null', 'not provided', 'not provided', 'not provided', 'not provided', NULL, NULL, NULL, 'not provided', NULL, NULL, NULL, '2026-01-01 06:19:43', '2026-01-01 06:19:43'),
+(10, 'Dr. Ayesha Khan', 'ayesha.khan@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0300-1234567', 'Cardiologist', 'not provided', 'karachi', 1, '09:00:00', '17:00:00', '8 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(11, 'Dr. Ahmed Raza', 'ahmed.raza@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0321-9876543', 'Neurologist', 'not provided', 'Islamabad', 4, '10:00:00', '18:00:00', '12 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(12, 'Dr. Fatima Ali', 'fatima.ali@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0333-4567890', 'Pediatrician', 'not provided', 'karachi', 2, '08:00:00', '16:00:00', '6 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(13, 'Dr. Bilal Hussain', 'bilal.hussain@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0345-2345678', 'Orthopedic Surgeon', 'not provided', 'lahore', 6, '09:00:00', '17:00:00', '15 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(14, 'Dr. Sana Malik', 'sana.malik@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0300-8765432', 'Dermatologist', 'not provided', 'karachi', 3, '11:00:00', '19:00:00', '5 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(15, 'Dr. Usman Ali', 'usman.ali@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0321-5678901', 'General Physician', 'not provided', 'Islamabad', 5, '08:00:00', '20:00:00', '10 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(16, 'Dr. Hira Naveed', 'hira.naveed@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0333-7890123', 'Gynecologist', 'not provided', 'lahore', 7, '09:00:00', '17:00:00', '9 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(17, 'Dr. Imran Tariq', 'imran.tariq@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0345-3456789', 'ENT Specialist', 'not provided', 'karachi', 1, '10:00:00', '18:00:00', '7 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(18, 'Dr. Rabia Nawaz', 'rabia.nawaz@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0300-6789012', 'Psychiatrist', 'not provided', 'lahore', 8, '09:00:00', '17:00:00', '11 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(19, 'Dr. Kamran Ashraf', 'kamran.ashraf@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0321-4567890', 'Urologist', 'not provided', 'Islamabad', 4, '08:00:00', '16:00:00', '13 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(20, 'Dr. Zainab Javed', 'zainab.javed@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0333-8901234', 'Dental Surgeon', 'not provided', 'karachi', 2, '09:00:00', '18:00:00', '4 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16'),
+(21, 'Dr. Mariam Khan', 'mariam.khan@hospital.com', '2026-01-02 13:21:16', '$2y$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GQIv0nHdBP7W', NULL, NULL, NULL, 'doctor', 'accepted', '0345-9012345', 'Psychologist', 'not provided', 'Islamabad', 5, '10:00:00', '19:00:00', '6 years', NULL, NULL, NULL, '2026-01-02 13:21:16', '2026-01-02 13:21:16');
 
 --
 -- Constraints for dumped tables
@@ -449,3 +534,4 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+SET FOREIGN_KEY_CHECKS=1;
